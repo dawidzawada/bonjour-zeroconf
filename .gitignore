@@ -80,3 +80,6 @@ lib/
 
 # claude
 .claude
+
+# Agent scratch notes
+.scratch/
