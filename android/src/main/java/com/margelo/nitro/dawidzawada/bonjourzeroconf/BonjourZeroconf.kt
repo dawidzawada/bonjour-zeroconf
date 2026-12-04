@@ -3,6 +3,7 @@ package com.margelo.nitro.dawidzawada.bonjourzeroconf
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -16,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 
 @DoNotStrip
+@Keep
 class BonjourZeroconf : HybridBonjourZeroconfSpec() {
 
   companion object {
