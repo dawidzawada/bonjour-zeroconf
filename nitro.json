@@ -9,11 +9,20 @@
   },
   "autolinking": {
     "BonjourZeroconf": {
-      "swift": "BonjourZeroconf",
-      "kotlin": "BonjourZeroconf"
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "BonjourZeroconf"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "BonjourZeroconf"
+      }
     },
     "LocalNetworkPermission": {
-      "swift": "LocalNetworkPermission"
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "LocalNetworkPermission"
+      }
     }
   },
   "ignorePaths": ["node_modules"]
