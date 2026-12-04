@@ -28,6 +28,8 @@ npm install @dawidzawada/bonjour-zeroconf react-native-nitro-modules
 
 > **Note:** `react-native-nitro-modules` is required as a peer dependency.
 
+> **Android (AGP 9):** keep `android.builtInKotlin=false` in `android/gradle.properties` (the React Native 0.87+ template default). Like `react-native-nitro-modules` itself, this library applies the Kotlin Gradle plugin.
+
 ## ⚙️ iOS Setup
 
 On iOS we need to ask for permissions and configure services we want to scan.
@@ -305,6 +307,8 @@ enum BonjourFail {
 
 | Bonjour version 🥖 | Recommended Nitro Version |
 | ------------------ | ------------------------- |
+| 2.3.X              | 0.37.X (>= 0.37.2)        |
+| 2.2.X              | 0.35.X                    |
 | 2.1.X              | 0.33.X                    |
 | 2.0.X              | 0.32.X                    |
 | 1.2.X              | 0.32.X                    |
