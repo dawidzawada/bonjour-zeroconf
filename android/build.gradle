@@ -9,7 +9,7 @@ buildscript {
   }
 
   dependencies {
-    classpath "com.android.tools.build:gradle:8.7.2"
+    classpath "com.android.tools.build:gradle:9.2.1"
     // noinspection DifferentKotlinGradleVersion
     classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion')}"
   }
@@ -26,6 +26,12 @@ apply from: '../nitrogen/generated/android/dawidzawada_bonjourzeroconf+autolinki
 
 apply plugin: "com.facebook.react"
 
+// This module ships its native code via Nitrogen (nitrogen/generated). Limit React Native's
+// codegen scan to src/ so it doesn't pick up react-native's own specs from the monorepo root.
+react {
+  jsRootDir = file("../src")
+}
+
 def getExtOrIntegerDefault(name) {
   return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["BonjourZeroconf_" + name]).toInteger()
 }
@@ -34,6 +40,9 @@ android {
   namespace "com.margelo.nitro.dawidzawada.bonjourzeroconf"
 
   compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
+  // Match the app's NDK (and react-android's bundled libc++_shared.so). Without this AGP 9 falls
+  // back to its default NDK (28.x), whose libc++ symbols are missing at runtime.
+  ndkVersion getExtOrDefault("ndkVersion")
 
   defaultConfig {
     minSdkVersion getExtOrIntegerDefault("minSdkVersion")
